@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Home - Portal Kursus</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/home.css}" />
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #4d79ff, #7f53ac);
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+        }
+
+        .glass-card {
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .home-wrapper {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        .logout-btn {
+            color: #ff7aa8;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            color: #ffffff;
+            text-shadow: 0 0 15px #ff9cc2;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <th:block th:replace="navbar :: navbar"></th:block>
+
+    <!-- MAIN CONTENT -->
+    <div class="home-wrapper">
+        <div class="glass-card">
+
+            <h1 class="mb-3">Selamat Datang di Sistem Manajemen Kursus</h1>
+
+            <p style="font-size:1.08em; margin-bottom:24px; color:#e6e6e6;">
+                Aplikasi ini digunakan untuk mengelola data Person, Siswa, Pengajar, Kursus, Transaksi, dan Cabang Les
+                secara terintegrasi.<br>
+                Silakan menggunakan menu di atas untuk mengakses daftar, form data, atau fitur lain sesuai kebutuhan.
+            </p>
+
+            <div th:if="${session.Siswa != null}"
+                style="background: rgba(255,255,255,0.15); padding:18px 22px 14px 22px; border-radius:13px; 
+                       box-shadow:0 2px 8px rgba(255,255,255,0.25); display:flex; align-items:center; 
+                       justify-content: space-between; max-width: 450px;">
+
+                <div>
+                    <b style="color:#ffffff;">Login sebagai:</b>
+                    <span style="margin-left:8px; font-weight:600;" th:text="${session.Siswa.namaSiswa}"></span>
+                    (<span th:text="${session.Siswa.kode}"></span>)
+                </div>
+
+                <a th:href="@{/logout}" class="logout-btn">Logout</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

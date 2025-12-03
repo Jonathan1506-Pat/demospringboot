@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Halaman Kursus</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/home.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/table.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/form.css}" />
+</head>
+
+<body>
+    <th:block th:replace="navbar :: navbar"></th:block>
+
+    <div style="margin-bottom:18px; padding:8px 18px 4px 18px;">
+        <div th:text="'Welcome ' + (${logPengajar?.nama} ?: 'User') + ' (' + (${logPengajar?.kode} ?: 'N/A') + ')'">
+            Welcome Pengajar (kode)
+        </div>
+    </div>
+
+    <div class="main-content">
+
+        <div class="list-box">
+            <h2>Kursus List</h2>
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>ID Kursus</th>
+                        <th>Biaya</th>
+                        <th>Level</th>
+                        <th>Durasi</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody th:each="k, no : ${kursusList}">
+                    <tr>
+                        <td th:text="${no.count}"></td>
+                        <td th:text="${k.kodeKursus}"></td> 
+                        <td th:text="${k.biaya}"></td>
+                        <td th:text="${k.level}"></td>
+                        <td th:text="${k.durasi}"></td>
+                        <td>
+                            <a th:href="@{/kursus/{kodeKursus}(kodeKursus=${k.kodeKursus})}" class="btn btn-info btn-sm">Edit</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="form-box">
+            <div id="feedback-form">
+                <h2 class="header">Form Management</h2>
+                <form
+    th:action="${pengajarInfo.id != null} ? @{'/pengajar/submit/' + ${pengajarInfo.id}} : @{/pengajar/submit}"
+    method="post" th:object="${pengajarInfo}">
+
+    <input type="hidden" th:field="*{id}">
+
+    <label class="form-label fw-bold">Nama Pengajar</label>
+    <input type="text" class="form-control mb-3" th:field="*{namaPengajar}" required>
+
+    <label class="form-label fw-bold">Kontak Pengajar</label>
+    <input type="number" class="form-control mb-4" th:field="*{kontakPengajar}" required>
+
+    <div class="d-flex gap-2">
+        <button type="submit" name="add" class="btn btn-light btn-rounded w-100">Add</button>
+        <button type="submit" name="edit" class="btn btn-warning btn-rounded w-100">Edit</button>
+        <button type="submit" name="delete" onclick="return confirm('Yakin hapus?')" class="btn btn-danger btn-rounded w-100">Delete</button>
+    </div>
+</form>
+            </div>
+        </div>
+
+    </div> </body>
+
+</html>

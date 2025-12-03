@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Halaman Cabang</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/home.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/table.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/form.css}" />
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <th:block th:replace="navbar :: navbar"></th:block>
+
+    <!-- INFO LOGIN -->
+    <div style="margin-bottom:18px; padding:8px 18px 4px 18px;">
+        <div th:text="'Welcome ' + ${logSiswa?.namaSiswa} + ' (' + ${logSiswa?.idSiswa} + ')'">
+            Welcome Siswa (id)
+        </div>
+    </div>
+
+    <!-- TABLE LIST CABANG -->
+    <div class="first-box">
+        <h2>Cabang List</h2>
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>ID Cabang</th>
+                    <th>Ujian Kenaikan</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody th:each="c, no : ${cabangList}">
+                <tr>
+                    <td th:text="${no.count}"></td>
+                    <td>
+                        <a th:href="@{/cabang/{id}(id=${c.idSiswa})}" th:text="${c.idSiswa}"></a>
+                    </td>
+                    <td>
+                        <span th:text="${c.ujianKenaikan} ? 'Ya' : 'Tidak'"></span>
+                    </td>
+                    <td>
+                        <a th:href="@{/cabang/{id}(id=${c.idSiswa})}" class="btn btn-info btn-sm">Edit</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- FORM MANAGEMENT -->
+    <div class="second-box">
+        <div id="feedback-form">
+            <h2 class="header">Form Management Cabang</h2>
+            <form
+                th:action="${cabangInfo.idSiswa != null} ? @{'/cabang/submit/' + ${cabangInfo.idSiswa}} : @{/cabang/submit}"
+                method="post" th:object="${cabangInfo}" class="form-group">
+
+                <input type="hidden" th:field="*{idSiswa}" />
+
+                <label for="ujianKenaikan" class="form-label">Ujian Kenaikan</label>
+                <select id="ujianKenaikan" th:field="*{ujianKenaikan}" required>
+                    <option th:value="true" th:text="'Ya'" th:selected="${cabangInfo.ujianKenaikan == true}"></option>
+                    <option th:value="false" th:text="'Tidak'" th:selected="${cabangInfo.ujianKenaikan == false}">
+                    </option>
+                </select>
+
+                <!-- BUTTONS -->
+                <button type="submit" class="btn btn-primary" name="add">Add</button>
+                <button type="submit" class="btn btn-warning" name="edit">Edit</button>
+                <button type="submit" class="btn btn-danger" name="delete"
+                    onclick="return confirm('Yakin hapus?')">Delete</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

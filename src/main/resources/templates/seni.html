@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Halaman Seni</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/home.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/table.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/form.css}" />
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <th:block th:replace="navbar :: navbar"></th:block>
+
+    <!-- INFO LOGIN -->
+    <div style="margin-bottom:18px; padding:8px 18px 4px 18px;">
+        <div th:text="'Welcome ' + ${logPengajar?.nama} + ' (' + ${logPengajar?.kode} + ')'">
+            Welcome Pengajar (kode)
+        </div>
+    </div>
+
+    <!-- TABLE LIST SENI -->
+    <div class="first-box">
+        <h2>Seni List</h2>
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>ID Seni</th>
+                    <th>No Ruang Latihan</th>
+                    <th>Kategori</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody th:each="s, no : ${seniList}">
+                <tr>
+                    <td th:text="${no.count}"></td>
+                    <td>
+                        <a th:href="@{/seni/{id}(id=${s.idSeni})}" th:text="${s.idSeni}"></a>
+                    </td>
+                    <td th:text="${s.noRuangLatihan}"></td>
+                    <td th:text="${s.getClass().simpleName}"></td>
+                    <td>
+                        <a th:href="@{/seni/{id}(id=${s.idSeni})}" class="btn btn-info btn-sm">Edit</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- FORM MANAGEMENT (EDIT/DELETE, ADD KHUSUS SUBCLASS) -->
+    <div class="second-box">
+        <div id="feedback-form">
+            <h2 class="header">Edit/Manage Seni</h2>
+            <form th:if="${seniInfo != null}" th:action="@{'/seni/submit/' + ${seniInfo.idSeni}}"
+                th:object="${seniInfo}" method="post" class="form-group">
+
+                <input type="hidden" th:field="*{idSeni}" />
+
+                <label for="noRuangLatihan" class="form-label">No Ruang Latihan</label>
+                <input type="number" id="noRuangLatihan" name="noRuangLatihan" th:field="*{noRuangLatihan}" required />
+
+                <button type="submit" class="btn btn-warning" name="edit">Edit</button>
+                <button type="submit" class="btn btn-danger" name="delete"
+                    onclick="return confirm('Yakin hapus?')">Delete</button>
+            </form>
+            <!-- Untuk tambah seni, arahkan user ke halaman tambah subclass -->
+            <a th:href="@{/kursus}" class="btn btn-secondary">Tambah Seni via Subclass</a>
+        </div>
+    </div>
+</body>
+
+</html>

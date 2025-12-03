@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Halaman Olahraga</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/home.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/table.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/form.css}" />
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <th:block th:replace="navbar :: navbar"></th:block>
+
+    <!-- INFO LOGIN -->
+    <div style="margin-bottom:18px; padding:8px 18px 4px 18px;">
+        <div th:text="'Welcome ' + ${logPengajar?.nama} + ' (' + ${logPengajar?.kode} + ')'">
+            Welcome Pengajar (kode)
+        </div>
+    </div>
+
+    <!-- TABLE LIST OLAHRAGA -->
+    <div class="first-box">
+        <h2>Olahraga List</h2>
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>ID Olahraga</th>
+                    <th>Lokasi Lapangan</th>
+                    <th>Fasilitas</th>
+                    <th>Kapasitas Lapangan</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody th:each="o, no : ${olahragaList}">
+                <tr>
+                    <td th:text="${no.count}"></td>
+                    <td>
+                        <a th:href="@{/olahraga/{id}(id=${o.idOlahraga})}" th:text="${o.idOlahraga}"></a>
+                    </td>
+                    <td th:text="${o.lokasiLapangan}"></td>
+                    <td th:text="${o.fasilitas}"></td>
+                    <td th:text="${o.kapasitasLapangan}"></td>
+                    <td>
+                        <a th:href="@{/olahraga/{id}(id=${o.idOlahraga})}" class="btn btn-info btn-sm">Edit</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- FORM MANAGEMENT -->
+    <div class="second-box">
+        <div id="feedback-form">
+            <h2 class="header">Form Olahraga</h2>
+            <form th:if="${olahragaInfo != null}" th:action="@{'/olahraga/submit/' + ${olahragaInfo.idOlahraga}}"
+                method="post" th:object="${olahragaInfo}" class="form-group">
+
+                <input type="hidden" th:field="*{idOlahraga}" />
+
+                <label for="lokasiLapangan" class="form-label">Lokasi Lapangan</label>
+                <input type="text" id="lokasiLapangan" name="lokasiLapangan" th:field="*{lokasiLapangan}" required />
+
+                <label for="fasilitas" class="form-label">Fasilitas</label>
+                <input type="text" id="fasilitas" name="fasilitas" th:field="*{fasilitas}" required />
+
+                <label for="kapasitasLapangan" class="form-label">Kapasitas Lapangan</label>
+                <input type="number" id="kapasitasLapangan" name="kapasitasLapangan" th:field="*{kapasitasLapangan}"
+                    required />
+
+                <button type="submit" class="btn btn-warning" name="edit">Edit</button>
+                <button type="submit" class="btn btn-danger" name="delete"
+                    onclick="return confirm('Yakin hapus?')">Delete</button>
+            </form>
+            <!-- Untuk tambah olahraga, arahkan user untuk tambah subclass jika skema app memang seperti itu -->
+            <a th:href="@{/kursus}" class="btn btn-secondary">Tambah Olahraga via Subclass</a>
+        </div>
+    </div>
+</body>
+
+</html>
